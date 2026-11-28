@@ -1,0 +1,245 @@
+/* ==========================================================
+   Cores definidas como variáveis para facilitar o tema
+   claro/escuro. O tema escuro é ativado pelo atributo
+   data-theme="dark" no <html> (feito pelo script.js).
+   ========================================================== */
+:root {
+  --fundo: #e9ecef;
+  --painel: #f8f9fa;
+  --visor: #ffffff;
+  --tecla: #ffffff;
+  --tecla-texto: #1f2933;
+  --tecla-func: #dde2e7;
+  --operador: #cfe3f5;
+  --operador-texto: #0b4f83;
+  --igual: #0b6bcb;
+  --igual-texto: #ffffff;
+  --limpar: #f6d5d1;
+  --limpar-texto: #9b2217;
+  --texto: #1f2933;
+  --texto-suave: #66737f;
+  --borda: #d2d8de;
+  --erro: #b3261e;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --fundo: #14171c;
+  --painel: #1d2127;
+  --visor: #12151a;
+  --tecla: #2a2f37;
+  --tecla-texto: #eceff3;
+  --tecla-func: #373d47;
+  --operador: #1f3a55;
+  --operador-texto: #9ccaf5;
+  --igual: #3a8ee6;
+  --igual-texto: #0a1420;
+  --limpar: #4a2723;
+  --limpar-texto: #f4a39b;
+  --texto: #eceff3;
+  --texto-suave: #98a3ae;
+  --borda: #333a43;
+  --erro: #f2998f;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px 16px;
+}
+
+/* Calculadora e histórico lado a lado no PC; empilhados no celular */
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  width: 100%;
+  max-width: 760px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ---------- Calculadora ---------- */
+.calculadora {
+  flex: 1 1 320px;
+  max-width: 380px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+h1, h2 { margin: 0; font-weight: 600; }
+h1 { font-size: 1.05rem; }
+h2 { font-size: 1rem; }
+
+.btn-tema {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--texto);
+  background: transparent;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+
+/* ---------- Visor ---------- */
+.visor {
+  background: var(--visor);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  text-align: right;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.visor-conta {
+  min-height: 1.3em;
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.visor-valor {
+  font-size: 2.6rem;
+  line-height: 1.15;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* O script diminui a fonte quando o número fica grande */
+.visor-valor.medio { font-size: 1.9rem; }
+.visor-valor.pequeno { font-size: 1.4rem; }
+
+.visor-aviso {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: var(--erro);
+}
+
+/* ---------- Teclado ---------- */
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.tecla {
+  font: inherit;
+  font-size: 1.35rem;
+  height: 60px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tecla);
+  color: var(--tecla-texto);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--borda);
+  transition: transform 0.06s ease, filter 0.15s ease;
+}
+
+.tecla:hover { filter: brightness(0.96); }
+.tecla:active { transform: scale(0.96); }
+
+.tecla-func { background: var(--tecla-func); }
+.tecla-op { background: var(--operador); color: var(--operador-texto); }
+.tecla-limpar { background: var(--limpar); color: var(--limpar-texto); }
+.tecla-igual { background: var(--igual); color: var(--igual-texto); box-shadow: none; }
+
+/* Destaca o operador que está selecionado */
+.tecla-op.ativo {
+  background: var(--operador-texto);
+  color: var(--painel);
+}
+
+/* Foco visível para quem usa o teclado */
+button:focus-visible {
+  outline: 3px solid var(--igual);
+  outline-offset: 2px;
+}
+
+/* ---------- Histórico ---------- */
+.historico {
+  flex: 1 1 260px;
+  max-width: 340px;
+  background: var(--painel);
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.historico-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.btn-link {
+  font: inherit;
+  font-size: 0.85rem;
+  background: none;
+  border: 0;
+  color: var(--operador-texto);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.lista-historico {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.lista-historico li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--borda);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+.lista-historico li:last-child { border-bottom: 0; }
+
+.historico-vazio {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 480px) {
+  body { padding: 12px 10px; }
+  .calculadora, .historico { max-width: none; }
+  .tecla { height: 54px; font-size: 1.25rem; }
+  .visor-valor { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tecla { transition: none; }
+}

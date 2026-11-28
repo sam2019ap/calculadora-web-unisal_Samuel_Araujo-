@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Necessário para o layout responsivo funcionar no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <!-- ===== Calculadora ===== -->
+    <section class="calculadora" aria-label="Calculadora">
+      <header class="topo">
+        <h1>Calculadora</h1>
+        <button id="btn-tema" class="btn-tema" type="button" aria-label="Alternar tema claro/escuro">Tema</button>
+      </header>
+
+      <!-- Visor: linha de cima mostra a conta em andamento, a de baixo o valor atual -->
+      <div class="visor" aria-live="polite">
+        <div id="visor-conta" class="visor-conta"></div>
+        <div id="visor-valor" class="visor-valor">0</div>
+        <div id="visor-aviso" class="visor-aviso" role="alert"></div>
+      </div>
+
+      <!-- Teclado: os botões usam data-* e o script.js trata tudo por um único listener -->
+      <div class="teclado" id="teclado">
+        <button type="button" class="tecla tecla-limpar" data-acao="limpar">C</button>
+        <button type="button" class="tecla tecla-func" data-acao="apagar" aria-label="Apagar último dígito">&#9003;</button>
+        <button type="button" class="tecla tecla-func" data-acao="porcentagem">%</button>
+        <button type="button" class="tecla tecla-op" data-op="/">&divide;</button>
+
+        <button type="button" class="tecla" data-num="7">7</button>
+        <button type="button" class="tecla" data-num="8">8</button>
+        <button type="button" class="tecla" data-num="9">9</button>
+        <button type="button" class="tecla tecla-op" data-op="*">&times;</button>
+
+        <button type="button" class="tecla" data-num="4">4</button>
+        <button type="button" class="tecla" data-num="5">5</button>
+        <button type="button" class="tecla" data-num="6">6</button>
+        <button type="button" class="tecla tecla-op" data-op="-">&minus;</button>
+
+        <button type="button" class="tecla" data-num="1">1</button>
+        <button type="button" class="tecla" data-num="2">2</button>
+        <button type="button" class="tecla" data-num="3">3</button>
+        <button type="button" class="tecla tecla-op" data-op="+">+</button>
+
+        <button type="button" class="tecla tecla-func" data-acao="raiz" aria-label="Raiz quadrada">&radic;</button>
+        <button type="button" class="tecla" data-num="0">0</button>
+        <button type="button" class="tecla" data-acao="decimal">,</button>
+        <button type="button" class="tecla tecla-igual" data-acao="igual">=</button>
+      </div>
+    </section>
+
+    <!-- ===== Histórico ===== -->
+    <aside class="historico" aria-label="Histórico de operações">
+      <div class="historico-topo">
+        <h2>Histórico</h2>
+        <button id="btn-limpar-historico" class="btn-link" type="button">Limpar</button>
+      </div>
+      <ul id="lista-historico" class="lista-historico"></ul>
+      <p id="historico-vazio" class="historico-vazio">As contas feitas aparecem aqui.</p>
+    </aside>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
